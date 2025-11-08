@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso P24 - Passos Iniciais</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .intro-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .intro-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .intro-section p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .lesson-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .lesson-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .lesson-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .lesson-status {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #ffeaa7;
+            color: #d63031;
+        }
+
+        .status-available {
+            background: #55efc4;
+            color: #00b894;
+        }
+
+        /* Modal de Vídeo */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 50px auto;
+            width: 90%;
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 2rem;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #667eea;
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .modal-header h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+        }
+
+        .video-container {
+            width: 100%;
+            margin: 20px 0;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .lesson-description {
+            margin-top: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .intro-section {
+                padding: 25px;
+            }
+
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 20px auto;
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Curso P24</h1>
+            <p>Passos Iniciais para o Sucesso</p>
+        </header>
+
+        <section class="intro-section">
+            <h2>Bem-vindo ao Curso P24!</h2>
+            <p>
+                Este curso foi desenvolvido para guiá-lo através dos passos iniciais essenciais.
+                Cada aula foi cuidadosamente estruturada para proporcionar uma experiência de
+                aprendizado progressiva e completa. Prepare-se para dar os primeiros passos em
+                uma jornada transformadora!
+            </p>
+        </section>
+
+        <div class="lessons-grid" id="lessonsGrid">
+            <!-- Aula 1 -->
+            <div class="lesson-card" data-lesson="1">
+                <div class="lesson-number">1</div>
+                <h3>Aula 1</h3>
+                <p>Clique para assistir a aula.</p>
+            </div>
+
+            <!-- Aula 2 -->
+            <div class="lesson-card" data-lesson="2">
+                <div class="lesson-number">2</div>
+                <h3>Aula 2</h3>
+                <p>Clique para assistir a aula.</p>
+            </div>
+
+            <!-- Aula 3 -->
+            <div class="lesson-card" data-lesson="3">
+                <div class="lesson-number">3</div>
+                <h3>Aula 3</h3>
+                <p>Clique para assistir a aula.</p>
+            </div>
+
+            <!-- Aula 4 -->
+            <div class="lesson-card" data-lesson="4">
+                <div class="lesson-number">4</div>
+                <h3>Aula 4</h3>
+                <p>Clique para assistir a aula.</p>
+            </div>
+
+            <!-- Aula 5 -->
+            <div class="lesson-card" data-lesson="5">
+                <div class="lesson-number">5</div>
+                <h3>Aula 5</h3>
+                <p>Clique para assistir a aula.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Curso P24 - Passos Iniciais | Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <!-- Modal de Vídeo -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <h2 id="modalTitle">Aula 1</h2>
+            </div>
+            <div class="video-container">
+                <video id="lessonVideo" controls>
+                    <source id="videoSource" src="" type="video/mp4">
+                    Seu navegador não suporta a tag de vídeo.
+                </video>
+            </div>
+            <div class="lesson-description" id="lessonDescription">
+                <p>Descrição da aula aparecerá aqui.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // ADICIONE O LINK DOS SEUS VÍDEOS AQUI:
+        // ========================================
+        const lessons = {
+            1: {
+                title: "Aula 1 - Melhores Nichos Parte 1",
+                video: "./MELHORES NICHOS - Parte1.mp4",
+                description: "Nesta aula você aprenderá sobre os melhores nichos para trabalhar."
+            },
+            2: {
+                title: "Aula 2",
+                video: "./MELHORES PLATAFORMAS - Parte2.mp4",
+                description: "Descrição da aula 2"
+            },
+            3: {
+                title: "Aula 3",
+                video: "./MELHORES PRODUTOS - Parte3.mp4",
+                description: "Descrição da aula 3"
+            },
+            4: {
+                title: "Aula 4",
+                video: "./COMO RASTREAR E CAMUFLAR SEU LINK - Parte4.mp4",
+                description: "Descrição da aula 4"
+            },
+            5: {
+                title: "Aula 5",
+                video: "./COMO SACAR DINHEIRO - Parte5.mp4",
+                description: "Descrição da aula 5"
+            }
+        };
+
+        // Elementos do modal
+        const modal = document.getElementById('videoModal');
+        const closeBtn = document.querySelector('.close-btn');
+        const modalTitle = document.getElementById('modalTitle');
+        const videoSource = document.getElementById('videoSource');
+        const lessonVideo = document.getElementById('lessonVideo');
+        const lessonDescription = document.getElementById('lessonDescription');
+
+        // Adiciona evento de clique em cada card de aula
+        document.querySelectorAll('.lesson-card').forEach(card => {
+            card.addEventListener('click', function () {
+                const lessonNumber = this.getAttribute('data-lesson');
+                const lesson = lessons[lessonNumber];
+
+                // Atualiza o conteúdo do modal
+                modalTitle.textContent = lesson.title;
+                videoSource.src = lesson.video;
+                lessonDescription.innerHTML = `<p>${lesson.description}</p>`;
+
+                // Recarrega o vídeo
+                lessonVideo.load();
+
+                // Mostra o modal
+                modal.style.display = 'block';
+            });
+        });
+
+        // Fecha o modal ao clicar no X
+        closeBtn.addEventListener('click', function () {
+            modal.style.display = 'none';
+            lessonVideo.pause();
+        });
+
+        // Fecha o modal ao clicar fora do conteúdo
+        window.addEventListener('click', function (event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                lessonVideo.pause();
+            }
+        });
+
+        // Fecha o modal com a tecla ESC
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && modal.style.display === 'block') {
+                modal.style.display = 'none';
+                lessonVideo.pause();
+            }
+        });
+    </script>
+</body>
+
+</html>
